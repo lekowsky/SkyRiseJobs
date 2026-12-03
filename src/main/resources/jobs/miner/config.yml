@@ -1,0 +1,269 @@
+config-version: 1
+
+display-name: "Górnik"
+enabled: true
+
+# Kolor pracy (nagłówki menu, komendy, nick nad NPC). Format: #RRGGBB
+color: "#40E0D0"
+
+# Jeden NPC może obsługiwać wiele stref (strefa wskazuje go w polu "npc").
+# Komendy: /gornik ustawnpc [id]   /gornik usunnpc <id>   /gornik npcs
+npcs:
+  szef:
+    location: ""
+    skin: "Steve"
+
+# Domyślny NPC (gdy strefa nie ma przypisanego własnego).
+default-npc: "szef"
+
+# ---------- KOPALNIA ----------
+# Obrys całej kopalni. Wykorzystujemy go do kary za wyniesienie kilofa:
+# jeżeli gracz wyjdzie poza ten region (i nie stoi przy NPC), kilof przepada i naliczamy karę.
+mine:
+  pos1: ""
+  pos2: ""
+
+# Strefy wydobycia. Administracja:
+#   1) /gornik rozdzka  -> LPM i PPM zaznacza dwa rogi strefy
+#   2) /gornik ustawstrefe <id> <wymagany-poziom> [mnożnik-zarobku] [cooldown-sekundy]
+# Im wyższy wymagany poziom, tym głębiej (i lepiej płatna) powinna być strefa.
+zones: {}
+
+settings:
+  max-level: 5
+  xp-per-level:
+    0: 5
+    1: 10
+    2: 15
+    3: 20
+    4: 25
+  # XP za każdy wykopany blok
+  xp-per-block: 1
+  # Jak daleko od NPC można oddać kilof / sprzedać urobek
+  boss-radius: 8.0
+  # Odstęp między powtarzanymi komunikatami przy klikaniu (sekundy; 0 = bez ograniczenia)
+  message-cooldown-seconds: 3.0
+  # Co ile ticków sprawdzamy, czy gracz nie wyszedł z kopalni z kilofem
+  check-interval-ticks: 40
+  # Czy kilof znika z ekwipunku po wyjściu z kopalni (true = przepada i jest kara)
+  confiscate-on-leave: true
+  # Czy śmierć z kilofem oznacza jego zgubienie (kara)
+  penalty-on-death: true
+  # Hologram strefy staje automatycznie nad środkiem strefy (gdy admin nie ustawił własnego)
+  hologram-auto: true
+  # Dokąd wyrzucić gracza bez wymaganego poziomu, który stoi w strefie: "npc" albo "spawn"
+  zone-kick-target: "npc"
+  # Ochrona stref: w strefie nie da się stawiać bloków ani kopać własnym kilofem (tylko w ramach pracy)
+  protect-zone-blocks: true
+  # Czy administrator (miner.admin) może wchodzić do stref bez wymaganego poziomu
+  # (wyłącz, żeby przetestować blokadę na własnym koncie)
+  admin-bypass-zone-lock: true
+
+# ---------- DŹWIĘKI ----------
+sounds:
+  block-mined:
+    enabled: true
+    # Nazwa dźwięku Minecrafta (albo customowy z resourcepacka, np. nexo:pick).
+    # Puste = domyślny, cichy dźwięk kucia.
+    name: "BLOCK_AMETHYST_CLUSTER_BREAK"
+    volume: 0.60
+    pitch: 1.30
+
+# ---------- BONUSOWA RUDA ----------
+# Przy wykopaniu bloku jest szansa, że wypadnie dodatkowa ruda
+# (trafia do ekwipunku, a gdy jest pełny - na ziemię obok gracza).
+ore-drop:
+  enabled: true
+  chance: 0.05             # 0.05 = 5%
+  communicate: true        # czy wysyłać komunikat o znalezisku
+  weights:                 # co może wypaść (materiał: waga)
+    COAL_ORE: 40
+    IRON_ORE: 30
+    GOLD_ORE: 15
+    DIAMOND_ORE: 10
+    EMERALD_ORE: 5
+
+# ---------- GENERATOR (ustawienia wspólne dla stref) ----------
+generator:
+  # Rudy dostępne jako „szybkie ikony” w GUI generatora (jedno kliknięcie = dodaj)
+  quick-add:
+    - COAL_ORE
+    - COPPER_ORE
+    - IRON_ORE
+    - GOLD_ORE
+    - LAPIS_ORE
+    - REDSTONE_ORE
+    - DIAMOND_ORE
+    - EMERALD_ORE
+  # Waga, z jaką dodawana jest nowa ruda
+  default-weight: 10
+  # Czy nowa strefa od razu dostaje gotowy, włączony generator (true = praca działa od razu)
+  auto-fill-on-create: true
+
+# ---------- CENY SUROWCÓW (za sztukę) ----------
+prices:
+  # Kamień, bruk i inne pospolite bloki są tanie, rudy - wyraźnie droższe.
+  default-price: 0.20
+  materials:
+    # --- pospolite ---
+    STONE: 0.10
+    COBBLESTONE: 0.10
+    MOSSY_COBBLESTONE: 0.12
+    SMOOTH_STONE: 0.12
+    STONE_BRICKS: 0.14
+    DEEPSLATE: 0.15
+    COBBLED_DEEPSLATE: 0.15
+    DEEPSLATE_BRICKS: 0.18
+    ANDESITE: 0.12
+    DIORITE: 0.12
+    GRANITE: 0.12
+    TUFF: 0.12
+    CALCITE: 0.15
+    DRIPSTONE_BLOCK: 0.18
+    NETHERRACK: 0.12
+    BASALT: 0.14
+    BLACKSTONE: 0.16
+    END_STONE: 0.20
+    # --- rudy (wyraźnie droższe) ---
+    COAL_ORE: 0.90
+    DEEPSLATE_COAL_ORE: 1.00
+    NETHER_GOLD_ORE: 1.80
+    NETHER_QUARTZ_ORE: 1.20
+    COPPER_ORE: 1.60
+    DEEPSLATE_COPPER_ORE: 1.80
+    IRON_ORE: 2.40
+    DEEPSLATE_IRON_ORE: 2.70
+    LAPIS_ORE: 2.20
+    DEEPSLATE_LAPIS_ORE: 2.50
+    REDSTONE_ORE: 2.00
+    DEEPSLATE_REDSTONE_ORE: 2.30
+    GOLD_ORE: 3.60
+    DEEPSLATE_GOLD_ORE: 4.00
+    EMERALD_ORE: 6.00
+    DEEPSLATE_EMERALD_ORE: 6.50
+    DIAMOND_ORE: 8.00
+    DEEPSLATE_DIAMOND_ORE: 9.00
+    ANCIENT_DEBRIS: 15.00
+
+# ---------- KILOFY (wypożyczane u szefa) ----------
+#   deposit           - kaucja pobierana przy wypożyczeniu (0 = za darmo)
+#   penalty           - kara za zgubienie / próbę kradzieży kilofa
+#   required-level    - wymagany poziom pracy
+#   payout-multiplier - mnożnik zarobku za urobek
+#   mining-bonus      - dodatkowa wydajność kopania (atrybut, bez świecenia)
+tools:
+  podstawowy:
+    name: "&7Kilof podstawowy"
+    material: "WOODEN_PICKAXE"
+    custom-model-data: 0
+    deposit: 0.0
+    penalty: 0.0
+    required-level: 0
+    payout-multiplier: 1.0
+    mining-bonus: 0.0
+  srebrny:
+    name: "&fSrebrny kilof"
+    material: "IRON_PICKAXE"
+    custom-model-data: 0
+    deposit: 100.0
+    penalty: 200.0
+    required-level: 2
+    payout-multiplier: 1.25
+    mining-bonus: 2.0
+  diax:
+    name: "&bDiax"
+    material: "DIAMOND_PICKAXE"
+    custom-model-data: 0
+    deposit: 300.0
+    penalty: 600.0
+    required-level: 4
+    payout-multiplier: 1.60
+    mining-bonus: 4.0
+
+# ---------- ULEPSZENIA (za punkty umiejętności; +1 punkt za każdy awans poziomu pracy) ----------
+skills:
+  szybkie_kopanie:
+    name: "&eSzybkie kopanie"
+    description: "&fPodczas pracy dostajesz efekt pośpiechu (kopiesz szybciej)."
+    max-level: 3
+    required-player-level: 1
+    cost-per-level:
+      1: 2
+      2: 4
+      3: 7
+    haste-amplifier-per-level: 1
+
+  bogata_zyła:
+    name: "&6Bogata żyła"
+    description: "&fZwiększa zarobek za sprzedany urobek."
+    max-level: 3
+    required-player-level: 1
+    cost-per-level:
+      1: 3
+      2: 5
+      3: 8
+    payout-bonus-per-level: 0.10
+
+  szczescie_gornika:
+    name: "&aSzczęście górnika"
+    description: "&fSzansa na podwójny zarobek z wykopanego bloku."
+    max-level: 3
+    required-player-level: 3
+    cost-per-level:
+      1: 4
+      2: 6
+      3: 9
+    double-drop-chance-per-level: 0.10
+
+# ---------- KOMUNIKATY PRACY ----------
+messages:
+  form: "eś"
+  already-active: "&cJuż pracujesz &f{job}&c."
+  no-active: "&cNie pracujesz."
+  no-zones: "&cNie ma przygotowanych stref wydobycia."
+  no-mine: "&cKopalnia nie została jeszcze ustawiona."
+  started: "&aRozpoczął{form} pracę. Kop w strefach wydobycia."
+  finished: "&aZakończono pracę. Wypłata: &e${pay}&a."
+  cancelled: "&cPrzerwałeś pracę. Kilof wrócił do szefa."
+  not-near-boss: "&cPodejdź do NPC górnika."
+  nothing-to-pay: "&7Nie masz jeszcze nic do wypłaty."
+  # Kilofy
+  no-pickaxe: "&cNie masz kilofa. Wypożycz go u NPC po rozpoczęciu pracy."
+  need-pickaxe-in-hand: "&cWeź wypożyczony kilof do ręki."
+  rent-need-job: "&cKilof wypożyczysz dopiero po rozpoczęciu pracy u szefa."
+  generator-off: "&cGenerator rud w tej strefie nie jest skonfigurowany."
+  no-generator: "&cŻadna strefa nie ma włączonego generatora rud - praca nie działa."
+  pickaxe-locked: "&c{tool} &7odblokuje się na poziomie &e{level}&7."
+  pickaxe-rented: "&aWypożyczył{form} &f{tool}&a. Kaucja: &e${deposit}&a."
+  pickaxe-returned: "&aOddał{form} &f{tool}&a. Kaucja &e${deposit} &awróciła do Ciebie."
+  pickaxe-owned: "&7Masz już wypożyczony kilof: &f{tool}&7."
+  pickaxe-no-money: "&cNie stać Cię na kaucję (&e${deposit}&c)."
+  pickaxe-penalty: "&cZgubił{form} &f{tool}&c. Kara: &e${penalty}&c."
+  pickaxe-protected: "&cKilof górnika nie może opuścić Twojego ekwipunku."
+  pickaxe-job-only: "&cZwróć kilof szefowi - nie możesz go używać poza pracą."
+  tool-no-job: "&cNajpierw rozpocznij pracę u szefa."
+  # Praca
+  zone-locked: "&cTa strefa wymaga poziomu pracy &e{level}&c."
+  zone-other: "&cTu nie ma strefy wydobycia."
+  zone-protected: "&cStrefa wydobycia jest chroniona - nie rozkopiesz jej własnym kilofem."
+  ore-drop: "&aZnalazł{form} dodatkową rudę: &f{ore}&a!"
+  block-busy: "&cKtoś już kopie ten blok."
+  block-one-at-time: "&cNajpierw dokończ kopanie poprzedniego bloku."
+  level-up: "&aAwansował{form} na poziom &e{level}&a."
+  skill-unknown: "&cNieznane ulepszenie."
+  skill-locked: "&cTo ulepszenie wymaga poziomu pracy &e{level}&c."
+  skill-max: "&cTo ulepszenie ma już maksymalny poziom."
+  skill-no-points: "&cBrakuje punktów (potrzebujesz &e{cost}&c)."
+  skill-upgraded: "&aUlepszono &f{skill}&a do poziomu &e{level}&a."
+
+# ---------- OPIS PRACY W DIALOGU ----------
+help:
+  - "&71. &fRozpocznij pracę u szefa."
+  - "&72. &fWypożycz kilof u szefa (kaucja wraca po oddaniu)."
+  - "&72. &fZjedź do strefy wydobycia i kop surowce."
+  - "&73. &fKop surowce - każdy blok od razu dopisuje zarobek."
+  - "&74. &fMasz szansę, że przy okazji wypadnie dodatkowa ruda."
+  - "&75. &fGłębsze strefy wymagają wyższego poziomu i płacą więcej."
+  - "&76. &fNie możesz wejść do strefy, na którą nie masz poziomu."
+  - "&77. &fOddaj kilof u szefa i odbierz wypłatę - inaczej tracisz kaucję i płacisz karę."
+  - "&78. &fPrzy wyjściu z serwera praca anuluje się bez kary, a kaucja wraca."

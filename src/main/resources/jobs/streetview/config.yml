@@ -1,0 +1,184 @@
+config-version: 13
+
+display-name: "StreetView"
+enabled: true
+
+npc:
+  location: ""
+  # skin: nazwa gracza albo inny skin obsługiwany przez FancyNPCs.
+  skin: "Steve"
+
+# ---------- TRASY POMIAROWE (nowy, domyślny tryb) ----------
+# Trasa = uporządkowana lista checkpointów (min. 2). Gracz jedzie po wyznaczonej linii,
+# a jakość zależy od prędkości, trzymania się osi i kierunku jazdy.
+# Tworzenie: /streetview route record start <id> <nazwa>  ->  jedziesz  ->  /streetview route record stop
+# Albo pieszo: /streetview route waypoint add <id>  ->  ...  ->  /streetview route waypoint save <id>
+routes: {}
+
+# ---------- STARY TRYB PUNKTÓW (fallback, gdy brak tras) ----------
+points: []
+
+vehicle:
+  # Gracz zostanie przeniesiony i posadzony w pojeździe w tym miejscu po starcie zlecenia.
+  spawn-location: ""
+  # Region, w którym można zwrócić pojazd komendą /zwrocpojazd albo klawiszem F.
+  return-region:
+    pos1: ""
+    pos2: ""
+
+settings:
+  deposit: 50.0
+  base-pay: 35.0
+  # Ile przejazdów pomiarowych (zdjęć) trzeba wykonać, żeby móc zwrócić pojazd i zakończyć pracę.
+  min-scans: 3
+  target-radius: 6.0
+  max-level: 5
+  xp-per-level:
+    0: 5
+    1: 10
+    2: 15
+    3: 20
+    4: 25
+
+scan:
+  min-speed: 20.0
+  max-speed: 30.0
+  # Maksymalny czas przejazdu pomiarowego (dla trybu punktów = czas trwania skanu).
+  duration-seconds: 60
+  # Czas po rozpoczęciu przejazdu na rozpędzenie się bez utraty jakości.
+  grace-seconds: 5
+  # Kara za każdy odczyt z nieprawidłową prędkością. 0.01 = 1% jakości.
+  quality-penalty: 0.01
+
+# ---------- USTAWIENIA PRZEJAZDU TRASĄ ----------
+route-scan:
+  # Jak szeroki jest korytarz wokół osi trasy (bloki). Poza nim = kara.
+  corridor-width: 6.0
+  # Checkpointy są wewnętrzne (niewidoczne dla gracza) - służą do wyznaczania linii trasy
+  # i liczenia pokrycia. To promień, w jakim plugin uznaje checkpoint za zaliczony.
+  checkpoint-radius: 8.0
+  # Kara za każdy odczyt poza korytarzem trasy.
+  off-route-penalty: 0.01
+  # Kara za każdy odczyt jazdy w przeciwnym kierunku niż trasa.
+  wrong-way-penalty: 0.02
+  # Kara naliczana jednorazowo, gdy przekroczono scan.duration-seconds.
+  timeout-penalty: 0.10
+  # Jak mocno pokrycie trasy tnie wypłatę: 1.0 = w pełni, 0.0 = nie liczy się.
+  coverage-weight: 1.0
+  # 0 = wyłączone. Np. 20 = przejazd przerywany po 20 sekundach poza trasą.
+  off-route-abort-seconds: 0
+  show-path-particles: true
+  # Jak daleko przed graczem rysowana jest linia trasy (bloki).
+  # To jedyne prowadzenie gracza na trasie - mini GPS jest wtedy wyłączony.
+  path-particle-distance: 40
+
+calibration:
+  # Kiedy odbywa się kalibracja:
+  #   before - przed przejazdem pomiarowym (domyślnie): stoisz na starcie trasy, ustawiasz kamerę, ruszasz.
+  #   after  - po przejeździe (stary wariant): najpierw jedziesz, potem zatrzymujesz się i kalibrujesz.
+  mode: "before"
+  # Ile razy gracz musi trafić w zielone pole, żeby zakończyć kalibrację.
+  required-hits: 3
+  miss-penalty: 0.10
+
+# ---------- DRZEWKO UMIEJĘTNOŚCI ----------
+# Punkty umiejętności gracz dostaje za awans na wyższy poziom pracy (1 punkt za poziom).
+skills:
+  stabilizacja:
+    name: "Stabilizacja obrazu"
+    description: "§fZmniejsza wszystkie kary za błędy na trasie §7(np. zła prędkość, zjazd z osi, jazda pod prąd)."
+    max-level: 3
+    required-player-level: 1
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 2
+      2: 4
+      3: 7
+    # 0.20 = każdy poziom ucina kary o 20% (3 poziomy = -60% kar).
+    penalty-reduction-per-level: 0.20
+  tempomat:
+    name: "Tempomat"
+    description: "§fPoszerza akceptowany zakres prędkości podczas przejazdu pomiarowego."
+    max-level: 3
+    required-player-level: 2
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 3
+      2: 5
+      3: 8
+    # +3 km/h z każdej strony za poziom (3 poziomy = zakres szerszy o 18 km/h).
+    speed-bonus-per-level: 3.0
+  ostrosc:
+    name: "Szybka kalibracja"
+    description: "§fPoziom 1: szersze zielone pole kalibracji.§r§f Poziom 2: dodatkowo jedno trafienie mniej."
+    max-level: 2
+    required-player-level: 3
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 4
+      2: 8
+    # Zielone pole = środek ± tyle komórek (1 poziom = 3 pola, 2 poziom = 5 pól).
+    green-zone-bonus-per-level: 1
+    # Na maksymalnym poziomie wymagane trafienia są mniejsze o tyle.
+    required-hits-reduction: 1
+
+# ---------- KOMUNIKATY PRACY ----------
+# Jeden klucz = jedna wiadomość = jedna akcja. Wyróżniamy KOLOREM, nie ozdobnikami.
+# Kolory: &a sukces, &c błąd/ostrzeżenie, &e wartość, &7 opis, &d akcent.
+messages:
+  # Forma osobowa: "eś" -> znalazłeś / awansowałeś, "aś" -> znalazłaś / awansowałaś.
+  form: "eś"
+  travel-time: "&7Masz &e{time}&7 na dojazd do celu."
+  travel-warning: "&cZostało &e{time}&c s na dojazd do celu."
+  travel-expired: "&cNie dojechał{form} w wyznaczonym czasie. Zlecenie anulowane."
+  vehicle-locked: "&cTo auto jest zajęte przez inne zlecenie StreetView."
+  already-active: "&cMasz już aktywną pracę &f{job}&c."
+  no-active: "&cNie masz aktywnej pracy."
+  no-target: "&cBrak tras i punktów zleceń &f{job}&c."
+  deposit-missing: "&cNie stać Cię na kaucję. Potrzebujesz &e${required}&c, masz &e${balance}&c."
+  deposit-failed: "&cNie udało się pobrać kaucji. Spróbuj ponownie."
+  started: "&aRozpoczęto pracę &f{job}&a."
+  started-deposit: "&aRozpoczęto pracę &f{job}&a. Pobrano kaucję &e${amount}&a."
+  started-with-car: "&aRozpoczęto pracę &f{job}&a. Wypożyczono samochód."
+  started-with-car-deposit: "&aRozpoczęto pracę &f{job}&a. Wypożyczono samochód i pobrano kaucję &e${amount}&a."
+  calibrate-hint: "&7Ustaw ostrość: klikaj &ePPM&7, gdy kursor jest w zielonym polu (&e{required}&7 trafienia)."
+  drive-hint: "&7Utrzymuj &e{min}&7-&e{max}&7 km/h. Masz &e{grace}&7s na rozpędzenie."
+  off-route-abort: "&cZjechał{form} z trasy na zbyt długo. Przejazd przerwany."
+  photo-saved: "&aZdjęcie zapisane (&e{done}&a/&e{min}&a). Jakość: &e{quality}%&a, pokrycie: &e{coverage}%&a."
+  return-unlocked: "&dMożesz już wrócić do bazy po wypłatę (&e/zwrocpojazd&d lub klawisz &eF&d)."
+  next-target: "&aWylosowano kolejny cel. Jedź za GPS."
+  repeat-target: "&7Jest tylko jeden cel, więc jest powtarzany."
+  no-next-target: "&cBrak kolejnego celu. Wróć do punktu zwrotu pojazdu."
+  calibration-done: "&aKamera skalibrowana. Rozpocznij przejazd pomiarowy."
+  calibration-miss: "&cPudło. Jakość spadła do &e{quality}%&c."
+  scan-finished: "&aPrzejazd zakończony. Pokrycie: &e{coverage}%&a."
+  cancelled: "&cAnulowano pracę &f{job}&c."
+  not-in-return-region: "&cMusisz być w punkcie zwrotu pojazdu."
+  return-blocked: "&cZostały Ci jeszcze &e{missing}&c przejazdy (wymagane &e{min}&c)."
+  job-finished: "&aZakończono pracę. Przejazdy: &e{count}&a, jakość: &e{quality}%&a, wypłata: &e${pay}&a, kaucja zwrócona."
+  left-vehicle: "&cWysiadł{form} z pojazdu. Praca została anulowana."
+  level-up: "&aAwansował{form} na poziom &e{level}&a. Punkty umiejętności: &e+{points}&a."
+  error: "&cWystąpił błąd w pracy &f{job}&c. Praca została przerwana."
+  skill-unknown: "&cNieznane ulepszenie."
+  skill-locked: "&cWymagany poziom pracy: &e{level}&c."
+  skill-max: "&cTo ulepszenie ma już maksymalny poziom."
+  skill-no-points: "&cBrakuje punktów. Potrzebujesz &e{cost}&c."
+  skill-upgraded: "&aUlepszono &e{skill}&a do poziomu &e{level}&a."
+
+# ---------- OPIS PRACY W DIALOGU ----------
+help:
+  - "&71. &fRozpocznij zlecenie StreetView i wypożycz samochód za kaucją."
+  - "&72. &fJedź za GPS do punktu startowego trasy - actionbar pokazuje dystans do celu."
+  - "&73. &fNa starcie skalibruj ostrość kamery - klikaj PPM, gdy kursor jest w zielonym polu."
+  - "&74. &fPotem jedź po wyznaczonej linii z prędkością z przedziału, np. 20-30 km/h."
+  - "&75. &fZjazd z trasy, jazda pod prąd i zła prędkość obniżają jakość zdjęcia."
+  - "&76. &fNa mecie zdjęcie zapisuje się samo - wypłata zależy od jakości i pokrycia trasy."
+  - "&77. &fPotem system losuje kolejną inną trasę. Możesz też wrócić do bazy."
+  - "&78. &fW regionie zwrotu użyj &e/zwrocpojazd &flub klawisz &eF&f."
+  - "&79. &fPunkty umiejętności zdobywasz za awans na wyższy poziom pracy."

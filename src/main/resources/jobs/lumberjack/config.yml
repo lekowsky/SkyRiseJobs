@@ -1,0 +1,161 @@
+config-version: 1
+
+display-name: "Drwal"
+enabled: true
+
+npc:
+  location: ""
+  skin: "Steve"
+
+# Stanowiska pracy. Administracja:
+#   1) /drwal wand  -> LPM i PPM zaznacza dwa rogi stanowiska
+#   2) /drwal setstation <id> [cooldown-sekundy]  -> zapisuje wszystkie bloki drewna z regionu
+# Etapy wynikają z materiału: KŁODA -> OKOROWANE -> DESKI -> znika (i po cooldownie znów kłoda).
+stations: {}
+
+settings:
+  max-level: 5
+  xp-per-level:
+    0: 5
+    1: 10
+    2: 15
+    3: 20
+    4: 25
+  # XP za każdy ukończony etap bloku (kłoda -> okorowane -> deski -> znika)
+  xp-per-stage: 1
+  # Ile zniszczeń (uderszeń) trzeba, żeby blok przeszedł do kolejnego etapu (1 = od razu)
+  work-per-stage: 1.0
+  # Czy wymagać trzymania siekiery w głównej ręce
+  require-axe: true
+  # Czy siekiery drwala działają tylko podczas pracy drwala (poza nią nie da sie nimi rąbać/okorowywać)
+  axe-only-in-job: true
+  # Czy podczas pracy można rąbać tylko drewno na stanowiskach (false = można też inne drzewa)
+  axe-only-on-stations: true
+  # Odstęp między powtarzanymi komunikatami przy klikaniu (sekundy; 0 = bez ograniczenia)
+  message-cooldown-seconds: 3.0
+  # Blok, w jaki zamienia się ostatni etap (deski). Bedrock jest niezniszczalny,
+  # dzięki czemu stanowisko zostaje zaznaczone w świecie i po cooldownie wraca jako drewno.
+  resting-block: "BEDROCK"
+
+# Narzędzia per poziom pracy.
+#   progress-per-hit - ile pracy daje jedno uderzenie (wyższy poziom = szybciej)
+#   payout           - zarobek za jedno uderzenie (wyższy poziom = więcej)
+#   mining-bonus     - dodatkowa wydajność kopania (0 = bez zmian); tylko dla poziomu 1
+#   price            - cena u NPC (0 = za darmo)
+#   custom-model-data - opcjonalny model (0 = brak, vanilla wygląd)
+tools:
+  1:
+    name: "&7Kamienna siekiera"
+    material: "STONE_AXE"
+    custom-model-data: 0
+    progress-per-hit: 1.0
+    payout: 0.40
+    mining-bonus: 2.0
+    price: 50.0
+  2:
+    name: "&6Miedziana siekiera"
+    material: "COPPER_AXE"
+    custom-model-data: 0
+    progress-per-hit: 1.5
+    payout: 0.70
+    price: 150.0
+  3:
+    name: "&fŻelazna siekiera"
+    material: "IRON_AXE"
+    custom-model-data: 0
+    progress-per-hit: 2.0
+    payout: 1.10
+    price: 350.0
+  4:
+    name: "&bDiamentowa siekiera"
+    material: "DIAMOND_AXE"
+    custom-model-data: 0
+    progress-per-hit: 3.0
+    payout: 1.80
+    price: 800.0
+  5:
+    name: "&cPiła motorowa"
+    material: "DIAMOND_AXE"
+    custom-model-data: 0
+    progress-per-hit: 4.5
+    payout: 3.00
+    price: 2000.0
+
+# ---------- ULEPSZENIA (za punkty umiejętności; +1 punkt za każdy awans poziomu pracy) ----------
+skills:
+  lumberjack_strength:
+    name: "&6Siła drwala"
+    description: "&fZwiększa zarobek za każde uderzenie siekierą."
+    max-level: 3
+    required-player-level: 1
+    cost-per-level:
+      1: 2
+      2: 4
+      3: 7
+    payout-bonus-per-level: 0.10
+
+  lucky_chop:
+    name: "&aSzczęście drwala"
+    description: "&fSzansa, że kłoda od razu przeskoczy o dwa etapy."
+    max-level: 3
+    required-player-level: 2
+    cost-per-level:
+      1: 3
+      2: 5
+      3: 8
+    double-stage-chance-per-level: 0.10
+
+  sturdy_axe:
+    name: "&bWytrzymała siekiera"
+    description: "&fSzansa, że uderzenie nie zużyje narzędzia."
+    max-level: 3
+    required-player-level: 3
+    cost-per-level:
+      1: 4
+      2: 6
+      3: 9
+    durability-save-chance-per-level: 0.20
+
+# ---------- KOMUNIKATY PRACY ----------
+# Jeden klucz = jedna wiadomość = jedna akcja. Wyróżniamy KOLOREM, nie ozdobnikami.
+messages:
+  # Forma osobowa: "eś" -> rozpocząłeś, "aś" -> rozpoczęłaś.
+  form: "eś"
+  already-active: "&cJuż pracujesz &f{job}&c."
+  no-active: "&cNie pracujesz."
+  no-stations: "&cNie ma przygotowanych stanowisk."
+  started: "&aRozpoczął{form} pracę. Uderzaj siekierą w drewno na stanowisku."
+  finished: "&aZakończono pracę. Wypłata: &e${pay}&a."
+  cancelled: "&cPrzerwałeś pracę. Nieodebrany zarobek przepadł."
+  not-near-boss: "&cPodejdź do NPC drwala."
+  nothing-to-pay: "&7Nie masz jeszcze nic do wypłaty."
+  no-axe: "&cNie masz siekiery. Kup ją u NPC."
+  no-axe-level: "&cBrak narzędzia dla Twojego poziomu."
+  need-axe-in-hand: "&cWeź do ręki: &f{axe}&c."
+  axe-job-only: "&cTa siekiera służy tylko do pracy drwala."
+  axe-no-job: "&cWróć do pracodawcy i rozpocznij pracę u niego."
+  axe-station-only: "&cTą siekierą pracujesz tylko na stanowisku drwala."
+  axe-too-good: "&cTo narzędzie jest za dobre na Twój poziom: &f{axe}&c."
+  axe-owned: "&7Masz już: &f{axe}&7."
+  axe-bought: "&aKupił{form} &f{axe}&a za &e${price}&a."
+  axe-no-money: "&cNie stać Cię na to narzędzie (&e${price}&c)."
+  axe-locked: "&c{axe} &7odblokuje się na poziomie &e{level}&7."
+  axe-broken: "&cSiekiera się złamała. Kup nową u NPC."
+  hint: "&7Rąb lewym przyciskiem myszy, trzymając &f{axe}&7."
+  level-up: "&aAwansował{form} na poziom &e{level}&a."
+  skill-unknown: "&cNieznane ulepszenie."
+  skill-locked: "&cTo ulepszenie wymaga poziomu pracy &e{level}&c."
+  skill-max: "&cTo ulepszenie ma już maksymalny poziom."
+  skill-no-points: "&cBrakuje punktów (potrzebujesz &e{cost}&c)."
+  skill-upgraded: "&aUlepszono &f{skill}&a do poziomu &e{level}&a."
+
+# ---------- OPIS PRACY W DIALOGU ----------
+help:
+  - "&71. &fKup siekierę u NPC (zależnie od poziomu)."
+  - "&72. &fRozpocznij pracę i weź siekierę do ręki."
+  - "&73. &fRąb drewno na stanowisku lewym przyciskiem myszy."
+  - "&74. &fKażde uderzenie to Twój zarobek i postęp."
+  - "&75. &fDrewno zmienia się: &akłoda &7-> &eokorowane &7-> &6deski &7-> &8odpoczynek&7."
+  - "&76. &fGdy przerobisz całe stanowisko, odrodzi się po chwili."
+  - "&77. &fZarobek odbierasz u NPC."
+  - "&78. &fWyższy poziom = szybsza praca i większy zarobek."

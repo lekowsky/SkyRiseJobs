@@ -1,0 +1,120 @@
+config-version: 8
+
+display-name: "Ogrodnik"
+enabled: true
+
+sounds:
+  inspection-tick:
+    enabled: true
+    name: ""
+    volume: 0.25
+    pitch: 1.8
+  inspection-complete:
+    enabled: true
+    name: ""
+    volume: 0.7
+    pitch: 1.4
+  minigame-open:
+    enabled: true
+    name: ""
+    volume: 0.8
+    pitch: 1.2
+  minigame-click:
+    enabled: true
+    name: ""
+    volume: 0.8
+    pitch: 1.6
+  minigame-complete:
+    enabled: true
+    name: ""
+    volume: 0.9
+    pitch: 1.3
+  minigame-fail:
+    enabled: true
+    name: ""
+    volume: 0.9
+    pitch: 0.7
+
+npc:
+  location: ""
+  skin: "Farmer"
+
+region:
+  pos1: ""
+  pos2: ""
+
+settings:
+  reward-per-plant: 3.0
+  sickness-interval-seconds: 15
+  sick-plants-per-cycle: 2
+  max-sick-plants: 8
+  inspection-duration-seconds: 5
+  dead-bush-cooldown-seconds: 300
+  max-level: 5
+  xp-per-level:
+    0: 5
+    1: 10
+    2: 15
+    3: 20
+    4: 25
+
+items:
+  watering-can:
+    name: "&b&lKonewka"
+    material: "WATER_BUCKET"
+    model-data: 1001
+  fertilizer:
+    name: "&a&lOdżywka"
+    material: "BONE_MEAL"
+    model-data: 1002
+  portable-lamp:
+    name: "&e&lLampka przenośna"
+    material: "TORCH"
+    model-data: 1003
+  sprayer:
+    name: "&d&lPsikacz"
+    material: "HONEY_BOTTLE"
+    model-data: 1004
+
+skills:
+  higher_rates:
+    name: "Wyższe stawki"
+    description: "§fZwiększa wypłatę za każdą wyleczoną roślinę."
+    max-level: 3
+    required-player-level: 3
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 3
+      2: 5
+      3: 8
+    payout-bonus-per-level: 0.12
+
+
+# ---------- KOMUNIKATY PRACY ----------
+# Jeden klucz = jedna wiadomość = jedna akcja. Wyróżniamy KOLOREM, nie ozdobnikami.
+messages:
+  # Forma osobowa: "eś" -> znalazłeś / awansowałeś, "aś" -> znalazłaś / awansowałaś.
+  form: "eś"
+  already-active: "&cMasz już aktywną pracę &f{job}&c."
+  no-active: "&cNie pracujesz jako &f{job}&c."
+  no-region: "&cObszar szklarni nie został ustawiony."
+  no-space: "&cZa mało miejsca w ekwipunku. Potrzebujesz &e{slots}&c wolnych slotów."
+  started: "&aRozpoczęto pracę &f{job}&a."
+  finished: "&aPraca zakończona. Wyleczone: &e{healed}&a, zarobek: &e${pay}&a."
+  cancelled: "&cPraca przerwana. Nie otrzymasz wypłaty ani doświadczenia."
+  level-up: "&aAwansował{form} na poziom &e{level}&a."
+  skill-unknown: "&cNieznane ulepszenie."
+  skill-locked: "&cWymagany poziom pracy: &e{level}&c."
+  skill-max: "&cTo ulepszenie ma już maksymalny poziom."
+  skill-no-points: "&cBrakuje punktów. Potrzebujesz &e{cost}&c."
+  skill-upgraded: "&aUlepszono &e{skill}&a do poziomu &e{level}&a."
+
+# ---------- OPIS PRACY W DIALOGU ----------
+help:
+  - "&71. &fRozpocznij zmianę u ogrodnika."
+  - "&72. &fZnajdź chorą roślinę w szklarni."
+  - "&73. &fZbadaj ją pustą ręką."
+  - "&74. &fUżyj właściwego narzędzia."
+  - "&75. &fWróć do NPC i zakończ pracę."

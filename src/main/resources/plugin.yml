@@ -1,0 +1,112 @@
+name: SkyRiseJobs
+version: ${project.version}
+main: pl.skyrise.jobs.SkyRiseJobsPlugin
+api-version: '1.21'
+depend: [Vault]
+softdepend: [PlaceholderAPI, FancyNpcs]
+author: SkyRise
+description: Modularny core prac SkyRise z feature'ami per praca.
+
+commands:
+  skyrisejobs:
+    description: Komendy administracyjne SkyRiseJobs.
+    usage: /skyrisejobs <reload|list|enable|disable>
+    aliases: [srjobs]
+    permission: skyrisejobs.admin
+  zakonczprace:
+    description: Przerywa aktualnie wykonywaną pracę bez wypłaty (każda praca).
+    usage: /zakonczprace [tak]
+    aliases: [przerwijprace, anulujprace, endjob]
+    permission: skyrisejobs.use
+  mycie:
+    description: Praca Mycie Okien.
+    usage: /mycie <menu|pomoc|start|koniec|anuluj|ulepszenia>
+    aliases: [mycieokien]
+    permission: windowcleaning.use
+  wolontariusz:
+    description: Praca Wolontariusz - opiekun zwierząt.
+    usage: /wolontariusz <menu|pomoc|start|koniec|anuluj|ulepszenia>
+    aliases: [opiekunzwierzat, zwierzeta]
+    permission: volunteer.use
+  ogrodnik:
+    description: Praca Ogrodnik.
+    usage: /ogrodnik <menu|pomoc|start|koniec|anuluj|ulepszenia>
+    permission: gardener.use
+  streetview:
+    description: Praca StreetView.
+    usage: /streetview <menu|pomoc|start|koniec|anuluj|ulepszenia>
+    permission: streetview.use
+  drwal:
+    description: Praca Drwal - obróbka drewna na stanowiskach.
+    usage: /drwal <menu|pomoc|start|koniec|anuluj|sklep|ulepszenia>
+    permission: lumberjack.use
+  gornik:
+    description: Praca Górnik - wydobycie w kopalni.
+    usage: /gornik <menu|pomoc|start|koniec|anuluj|sklep|wagonik>
+    permission: miner.use
+  archeolog:
+    description: Praca Archeolog - poszukiwanie artefaktów.
+    usage: /archeolog <menu|pomoc|start|koniec|anuluj|sklep|ulepszenia>
+    permission: archeology.use
+  zwrocpojazd:
+    description: Zwraca wypożyczony pojazd w punkcie zwrotu.
+    usage: /zwrocpojazd
+    permission: streetview.use
+
+permissions:
+  skyrisejobs.*:
+    default: op
+    children:
+      skyrisejobs.admin: true
+      skyrisejobs.use: true
+      skyrisejobs.windowcleaning.admin: true
+      windowcleaning.admin: true
+      windowcleaning.use: true
+      volunteer.admin: true
+      volunteer.use: true
+      gardener.admin: true
+      gardener.use: true
+      streetview.admin: true
+      streetview.use: true
+      archeology.admin: true
+      archeology.use: true
+      miner.admin: true
+      miner.use: true
+      lumberjack.admin: true
+      lumberjack.use: true
+  skyrisejobs.admin:
+    default: op
+  skyrisejobs.use:
+    default: true
+  skyrisejobs.windowcleaning.admin:
+    default: op
+    children:
+      windowcleaning.admin: true
+  windowcleaning.admin:
+    default: op
+  windowcleaning.use:
+    default: true
+  volunteer.admin:
+    default: op
+  volunteer.use:
+    default: true
+  gardener.admin:
+    default: op
+  gardener.use:
+    default: true
+  streetview.admin:
+    default: op
+  streetview.use:
+    default: true
+  archeology.admin:
+    default: op
+  archeology.use:
+    default: true
+  miner.admin:
+    default: op
+  miner.use:
+    default: true
+  lumberjack.admin:
+    default: op
+  lumberjack.use:
+    default: true
