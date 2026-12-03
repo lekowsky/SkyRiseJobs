@@ -1,0 +1,221 @@
+# Nie zmieniaj ręcznie. Służy do automatycznych migracji przy podmianie JAR-a.
+config-version: 8
+
+display-name: "Wolontariusz"
+enabled: true
+
+settings:
+  max-active-animals: 3
+  max-distance-from-animal: 22.0
+  monitor-interval-ticks: 20
+  # Wypłata liczy się od uczciwie przejścia nowych bloków.
+  base-route-min: 5.0
+  base-route-max: 40.0
+  money-per-block: 0.04
+  max-paid-distance: 900.0
+  minimum-effective-distance: 80.0
+  minimum-leave-distance: 25.0
+  return-radius: 8.0
+  min-step-distance: 1.3
+  # Maksymalny dystans naliczany na interwał monitorowania. Więcej = podejrzenie pojazdu/latania i brak naliczania.
+  max-step-distance: 8.5
+  skill-point-base-chance: 0.04
+  skill-point-chance-per-block: 0.0008
+  death-penalty: 20.0
+  abandon-penalty: 10.0
+  apply-speed-skill: true
+
+levels:
+  max-level: 5
+  # Ile XP potrzeba z danego poziomu na następny. 1 ukończony spacer = 1 XP.
+  xp-per-level:
+    0: 3
+    1: 6
+    2: 10
+    3: 15
+    4: 21
+
+sounds:
+  animal-added:
+    enabled: true
+    name: ""
+    volume: 1.0
+    pitch: 1.2
+  checkpoint:
+    enabled: true
+    name: ""
+    volume: 1.0
+    pitch: 1.6
+  complete:
+    enabled: true
+    name: ""
+    volume: 1.0
+    pitch: 1.0
+  penalty:
+    enabled: true
+    name: ""
+    volume: 1.0
+    pitch: 0.7
+  skill-point:
+    enabled: true
+    name: ""
+    volume: 1.0
+    pitch: 1.8
+
+npc:
+  location: ""
+  id: -1
+  # skin: nazwa gracza albo inny skin obsługiwany przez FancyNPCs.
+  skin: "Steve"
+
+categories:
+  basic:
+    name: "Podstawowe"
+    unlock-cost-pu: 0
+  home:
+    name: "Domowe"
+    unlock-cost-pu: 0
+  farm:
+    name: "Farmerskie"
+    unlock-cost-pu: 0
+
+animals:
+  dog:
+    name: "Pies"
+    category: "basic"
+    entity-type: "WOLF"
+    icon: "BONE"
+    multiplier: 0.75
+    unlock-cost-pu: 0
+    required-level: 0
+    names: ["Burek", "Reksio", "Max", "Luna", "Tobi", "Azor", "Figa", "Roki"]
+  cat:
+    name: "Kot"
+    category: "basic"
+    entity-type: "CAT"
+    icon: "COD"
+    multiplier: 0.75
+    unlock-cost-pu: 0
+    required-level: 0
+    names: ["Mruczek", "Filemon", "Kicia", "Lola", "Puszek", "Mila", "Nero", "Łatka"]
+  rabbit:
+    name: "Królik"
+    category: "home"
+    entity-type: "RABBIT"
+    icon: "CARROT"
+    multiplier: 1.00
+    unlock-cost-pu: 3
+    required-level: 1
+    names: ["Kicek", "Marchewka", "Tupek", "Puszek", "Bąbel", "Uszatek"]
+  parrot:
+    name: "Papuga"
+    category: "home"
+    entity-type: "PARROT"
+    icon: "FEATHER"
+    multiplier: 1.15
+    unlock-cost-pu: 5
+    required-level: 2
+    names: ["Rio", "Koko", "Piórko", "Limonka", "Ara", "Gaduła"]
+  fox:
+    name: "Lis"
+    category: "home"
+    entity-type: "FOX"
+    icon: "SWEET_BERRIES"
+    multiplier: 1.30
+    unlock-cost-pu: 8
+    required-level: 3
+    names: ["Rudy", "Fenek", "Lisek", "Iskra", "Ruda", "Sprytek"]
+  goat:
+    name: "Koza"
+    category: "farm"
+    entity-type: "GOAT"
+    icon: "GOAT_HORN"
+    multiplier: 1.45
+    unlock-cost-pu: 10
+    required-level: 3
+    names: ["Gucia", "Kózka", "Róża", "Bella", "Skoczka", "Basia"]
+  donkey:
+    name: "Osioł"
+    category: "farm"
+    entity-type: "DONKEY"
+    icon: "CHEST"
+    multiplier: 1.70
+    unlock-cost-pu: 16
+    required-level: 4
+    names: ["Kłapouch", "Drops", "Dyzio", "Bruno", "Tuptuś", "Maniek"]
+  llama:
+    name: "Lama"
+    category: "farm"
+    entity-type: "LLAMA"
+    icon: "LEAD"
+    multiplier: 2.10
+    unlock-cost-pu: 25
+    required-level: 5
+    names: ["Lamaś", "Karmel", "Plujek", "Andes", "Lili", "Puszek"]
+
+skills:
+  faster_walk:
+    name: "Szybsze chodzenie"
+    description: "§fZwiększa szybkość chodzenia podczas spaceru."
+    max-level: 3
+    required-player-level: 0
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 2
+      2: 4
+      3: 6
+    speed-bonus-per-level: 0.025
+  better_pay:
+    name: "Lepsza opieka"
+    description: "§fZwiększa wypłatę za ukończone spacery."
+    max-level: 3
+    required-player-level: 2
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 3
+      2: 5
+      3: 8
+    payout-bonus-per-level: 0.08
+  lower_penalty:
+    name: "Ostrożność"
+    description: "§fZmniejsza kary za błędy podczas opieki."
+    max-level: 2
+    required-player-level: 4
+    icon:
+      material: ""            # np. BRUSH (puste = ikona dobrana do nazwy)
+      custom-model-data: 0    # model z Nexo (0 = brak)
+    cost-per-level:
+      1: 4
+      2: 7
+    penalty-reduction-per-level: 0.20
+
+
+# ---------- KOMUNIKATY PRACY ----------
+# Jeden klucz = jedna wiadomość = jedna akcja. Wyróżniamy KOLOREM, nie ozdobnikami.
+messages:
+  # Forma osobowa: "eś" -> znalazłeś / awansowałeś, "aś" -> znalazłaś / awansowałaś.
+  form: "eś"
+  already-active: "&cMasz już aktywny spacer."
+  no-active: "&cNie masz aktywnego spaceru."
+  started: "&aRozpoczęto pracę &f{job}&a."
+  animal-joined: "&aDo spaceru dołączył: &f{animal}&a."
+  finished: "&aSpacer ukończony. Zarobek: &e${pay}&a."
+  cancelled: "&cSpacer przerwany. Nie otrzymasz punktów ani wypłaty."
+  level-up: "&aAwansował{form} na poziom &e{level}&a."
+  reset: "&cPostępy w pracy &f{job}&c zostały zresetowane."
+  skill-unknown: "&cNieznane ulepszenie."
+  skill-locked: "&cWymagany poziom pracy: &e{level}&c."
+  skill-max: "&cTo ulepszenie ma już maksymalny poziom."
+  skill-no-points: "&cBrakuje punktów. Potrzebujesz &e{cost}&c, masz &e{points}&c."
+  skill-upgraded: "&aUlepszono &e{skill}&a do poziomu &e{level}&a."
+
+# ---------- OPIS PRACY W DIALOGU ----------
+help:
+  - "&71. &fWybierz zwierzę do spaceru."
+  - "&72. &fPrzejdź uczciwy dystans, nie oddalając się od zwierzęcia."
+  - "&73. &fWróć do szefa pracy."
+  - "&74. &fZakończ spacer w menu i odbierz wypłatę."

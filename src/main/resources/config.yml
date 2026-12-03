@@ -1,0 +1,87 @@
+# ============================================================
+# SkyRiseJobs - globalna konfiguracja core
+# ============================================================
+
+# Nie zmieniaj ręcznie. Służy do automatycznych migracji przy podmianie JAR-a.
+config-version: 3
+
+messages:
+  # Prefix wymagany dla wszystkich komunikatów pluginu.
+  # Obsługiwane są kolory legacy (&a) oraz HEX (#fcba03).
+  prefix: "#fcba03&lPraca &7» &f"
+  success-color: "&a"
+  warning-color: "&c"
+  accent-color: "#03dffc"
+
+storage:
+  # Wszystkie konfiguracje i dane prac są trzymane w:
+  # plugins/SkyRiseJobs/config/<job-id>/
+  root-folder: "config"
+
+dialogs:
+  # Ochrona przed spamem otwierania dialogów przez klikanie NPC/przycisków.
+  # Dynamiczne dane zostają w dialogach, ale gracz nie może ich spamować co tick.
+  cooldown-ms: 300
+
+bossbar:
+  enabled: true
+  update-interval-ticks: 20
+
+npc:
+  # FancyNpcs wymaga krótkiego opóźnienia po starcie serwera, inaczej NPC mogą nie pojawić się po restarcie.
+  spawn-delay-ticks: 100
+  spawn-retry-attempts: 10
+  spawn-retry-delay-ticks: 40
+
+economy:
+  vault-enabled: true
+
+# Globalny system tymczasowych pojazdów na czas aktywnego zlecenia.
+# provider API używa MTVehicles przez ich klasy VehicleUtils, bez dawania graczowi auta na stałe.
+mini-gps:
+  update-interval-ticks: 4
+  arrival-distance: 4.0
+  # Format actionbara nawigacji. Dostępne: {name} - nazwa celu, {distance} - dystans w metrach.
+  action-bar-format: "§eGPS §7» §f{name} §7| §e{distance}m"
+  start-sound: "minecraft:block.note_block.pling"
+  arrival-sound: "minecraft:entity.player.levelup"
+  particle:
+    count: 8
+    # Jak daleko przed graczem zaczyna się linia kropek prowadzących do celu.
+    start-distance: 3.5
+    spacing: 0.7
+    size: 1.0
+    color:
+      red: 255
+      green: 190
+      blue: 45
+  beep:
+    sound: "minecraft:block.note_block.hat"
+    volume: 0.65
+    near-pitch: 1.8
+    far-pitch: 0.8
+    min-interval-ticks: 4
+    max-interval-ticks: 40
+    scaling-distance: 200.0
+
+vehicles:
+  enabled: true
+  provider: "MTVEHICLES_API"
+
+  # Po crashu/restartcie zdejmuje ze świata TYLKO te auta, które w momencie padu serwera
+  # były wypożyczone (zapis w rentals.yml). Zwykłe auta zostawione przez graczy na mapie nie są ruszane.
+  # Pojazd nie znika z bazy MTVehicles - dalej da się go wypożyczyć.
+  cleanup-on-startup: true
+  # Opóźnienie sprzątania po starcie serwera w tickach (20 = 1s). Musi być po załadowaniu MTVehicles.
+  cleanup-delay-ticks: 60
+
+  # Automatyczne wypożyczenia per praca.
+  # Klucz to ID modułu pracy, wartość to ID wypożyczenia z sekcji rentals.
+  # Przykład: po rozpoczęciu zlecenia streetview gracz dostanie pojazd streetview_scooter.
+  job-rentals:
+    streetview: "streetview_scooter"
+
+  rentals:
+    streetview_scooter:
+      # UUID pojazdu z vehicles.yml MTVehicles, np. C4UQZJ.
+      vehicle-uuid: ""
